@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Photos in AVIF, in sizes that match how large they are shown
+- Polish and Turkish headings load a 10 KB font file instead of 114 KB
+
 ## 1.0.1
 
 - Photos load again for visitors who opened the site while 1.0.0 was going live
