@@ -1,5 +1,6 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { parse } from "node:path";
 import { FLAGS } from "./src/flags.mjs";
 import { SHOP } from "./src/shop.mjs";
 import { I18N, LANGS } from "./src/strings.mjs";
@@ -9,16 +10,27 @@ const DAY_IDS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturd
 const STYLES = readFileSync("src/styles.css", "utf8").replace(/\s*\n\s*/g, "");
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const hash = file => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
+const asset = file => {
+  const { name, ext } = parse(file);
+  const hash = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
+  const url = `/assets/${name}.${hash}${ext}`;
+  cpSync(file, OUT + url);
+  return url;
+};
 const absolute = path => SHOP.siteUrl + path;
 const hours = ([open, close]) => `${open}–${close}`;
+
+rmSync(OUT, { recursive: true, force: true });
+cpSync("public", OUT, { recursive: true });
+cpSync("img", `${OUT}/img`, { recursive: true, filter: path => !/original|\.webp$/.test(path) });
+mkdirSync(`${OUT}/assets`);
 
 const CROWN = `<svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34 0 8l16 12L32 0l16 20L64 8l-4 26Z"/><rect x="4" y="35" width="56" height="5" rx="1"/></svg>`;
 const FEZ = `<svg class="fez" viewBox="0 0 40 44" aria-hidden="true"><defs><linearGradient id="fz" x1="0" x2="1"><stop offset="0" stop-color="#9a1620"/><stop offset=".55" stop-color="#6e0c14"/><stop offset="1" stop-color="#3d060b"/></linearGradient></defs><path d="M4 40 9 8q11-4 22 0l5 32q-16 5-32 0Z" fill="url(#fz)"/><path d="M4.6 36q15.4 4.6 30.8 0L36 40q-16 5-32 0Z" fill="#3a050a"/><ellipse cx="20" cy="8" rx="11" ry="2.6" fill="#4a070c"/><path d="M20 7.5q9 1 11.5 13" fill="none" stroke="#c2a15f" stroke-width="1.4"/><path d="M29.5 20h4l1.2 9h-6.4Z" fill="#c2a15f"/><path d="M30.2 22v6.5M31.6 22v6.5M33 22v6.5" stroke="#8a6d35" stroke-width=".7"/></svg>`;
 
 const picture = ({ name, alt, sizes, widths = [240, 480, 800], ratio = 4 / 3, attrs = 'loading="lazy"' }) => {
   const width = widths.at(-1);
-  const url = w => `/img/${name}-${w}.webp?v=${hash(`img/${name}-${w}.webp`)}`;
+  const url = w => asset(`img/${name}-${w}.webp`);
   const srcset = widths.map(w => `${url(w)} ${w}w`).join(", ");
   return `<img src="${url(width)}" srcset="${srcset}" sizes="${sizes}" alt="${esc(alt)}" width="${width}" height="${Math.round(width * ratio)}" ${attrs}>`;
 };
@@ -48,7 +60,7 @@ const structuredData = (lang, t) => {
         description: t("meta.description"),
         url: absolute("/"),
         logo: absolute("/img/logo.png"),
-        image: [absolute("/img/og.jpg"), absolute("/img/hero-960.webp")],
+        image: [absolute("/img/og.jpg"), absolute(asset("img/hero-960.webp"))],
         address: {
           "@type": "PostalAddress",
           streetAddress: SHOP.street,
@@ -163,7 +175,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>${STYLES}</style>
 <script type="application/ld+json">${JSON.stringify(structuredData(lang, t)).replaceAll("<", "\\u003c")}</script>
-<script src="/script.js?v=${hash("public/script.js")}" defer></script>
+<script src="${asset("src/script.js")}" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">${h("nav.skip")}</a>
@@ -349,9 +361,6 @@ ${SHOP.junior.map(s => `- ${s.en}: ${s.price} PLN, ${s.min} min`).join("\n")}
 ${[english, ...LANGS.filter(l => l !== english)].map(l => `- [${l.name}](${absolute(l.path)})`).join("\n")}
 `;
 
-rmSync(OUT, { recursive: true, force: true });
-cpSync("public", OUT, { recursive: true });
-cpSync("img", `${OUT}/img`, { recursive: true, filter: path => !path.includes("original") });
 for (const lang of LANGS) {
   mkdirSync(OUT + lang.path, { recursive: true });
   writeFileSync(`${OUT}${lang.path}index.html`, page(lang));
