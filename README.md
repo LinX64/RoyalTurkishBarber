@@ -14,6 +14,7 @@ One static page in Polish, English, Turkish, Ukrainian and Russian. Plain HTML a
 | Page markup and structured data | `build.mjs` |
 | Images served on the site | `img/` |
 | Uncropped photos, never deployed | `img/original/` |
+| Script that makes the served photos (needs Python and Pillow) | `tools/images.py` |
 
 ## Build
 
