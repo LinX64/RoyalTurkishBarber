@@ -1,5 +1,6 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { FLAGS } from "./src/flags.mjs";
 import { SHOP } from "./src/shop.mjs";
 import { I18N, LANGS } from "./src/strings.mjs";
 
@@ -172,9 +173,9 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
     ${["services", "prices", "gallery", "team", "contact"].map(id => `<a href="#${id}">${h(`nav.${id}`)}</a>`).join("\n    ")}
   </nav>
   <details class="lang" id="lang">
-    <summary aria-label="${lang.label}, ${h("lang.label")}: ${lang.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>${lang.label}<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"/></svg></summary>
+    <summary aria-label="${lang.label}, ${h("lang.label")}: ${lang.name}">${FLAGS[lang.code]}${lang.label}<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"/></svg></summary>
     <ul>
-      ${LANGS.map(l => `<li><a href="${l.path}" hreflang="${l.code}" lang="${l.code}"${l === lang ? ' aria-current="page"' : ""}>${l.name}<span>${l.label}</span></a></li>`).join("\n      ")}
+      ${LANGS.map(l => `<li><a href="${l.path}" hreflang="${l.code}" lang="${l.code}"${l === lang ? ' aria-current="page"' : ""}>${FLAGS[l.code]}${l.name}<span>${l.label}</span></a></li>`).join("\n      ")}
     </ul>
   </details>
   ${book("btn sm", "book.booksy")}
