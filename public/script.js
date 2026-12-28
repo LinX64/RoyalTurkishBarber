@@ -11,6 +11,7 @@
   };
   byId("prev").addEventListener("click", () => step(-1));
   byId("next").addEventListener("click", () => step(1));
+  byId("arrows").hidden = false;
 
   const grid = matchMedia("(min-width:900px)");
   const syncFocus = () => { strip.tabIndex = grid.matches ? -1 : 0; };

@@ -60,7 +60,7 @@ export const I18N = {
     "hero.sub": "Barber shop na Kazimierzu w Krakowie",
     "nav.skip": "Przejdź do treści",
     "lang.label": "Język",
-    "prices.kids": "Dla dzieci i ojców",
+    "prices.kids": "Dla dzieci i taty",
     "hours.week": "Pn–Sob",
     "hours.sun": "Nd",
     "dock.map": "Dojazd",

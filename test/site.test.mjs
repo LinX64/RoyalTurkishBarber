@@ -31,7 +31,7 @@ for (const lang of LANGS) {
 
   test(`${lang.code}: local files and anchors exist`, () => {
     const urls = all(html, /(?:src|href)="(\/[^"?]*)/g);
-    const sets = all(html, /srcset="([^"]+)"/g).flatMap(s => s.split(", ").map(x => x.split(" ")[0]));
+    const sets = all(html, /srcset="([^"]+)"/g).flatMap(s => s.split(", ").map(x => x.split(/[ ?]/)[0]));
     for (const url of [...urls, ...sets]) assert.ok(existsSync(`dist${url.endsWith("/") ? `${url}index.html` : url}`), url);
     for (const id of all(html, /href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
   });

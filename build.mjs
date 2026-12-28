@@ -9,7 +9,7 @@ const DAY_IDS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturd
 const STYLES = readFileSync("src/styles.css", "utf8").replace(/\s*\n\s*/g, "");
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const hash = file => createHash("sha256").update(readFileSync(`public/${file}`)).digest("hex").slice(0, 8);
+const hash = file => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
 const absolute = path => SHOP.siteUrl + path;
 const hours = ([open, close]) => `${open}–${close}`;
 
@@ -18,8 +18,9 @@ const FEZ = `<svg class="fez" viewBox="0 0 40 44" aria-hidden="true"><defs><line
 
 const picture = ({ name, alt, sizes, widths = [240, 480, 800], ratio = 4 / 3, attrs = 'loading="lazy"' }) => {
   const width = widths.at(-1);
-  const srcset = widths.map(w => `/img/${name}-${w}.webp ${w}w`).join(", ");
-  return `<img src="/img/${name}-${width}.webp" srcset="${srcset}" sizes="${sizes}" alt="${esc(alt)}" width="${width}" height="${Math.round(width * ratio)}" ${attrs}>`;
+  const url = w => `/img/${name}-${w}.webp?v=${hash(`img/${name}-${w}.webp`)}`;
+  const srcset = widths.map(w => `${url(w)} ${w}w`).join(", ");
+  return `<img src="${url(width)}" srcset="${srcset}" sizes="${sizes}" alt="${esc(alt)}" width="${width}" height="${Math.round(width * ratio)}" ${attrs}>`;
 };
 
 const alternates = [
@@ -162,7 +163,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>${STYLES}</style>
 <script type="application/ld+json">${JSON.stringify(structuredData(lang, t)).replaceAll("<", "\\u003c")}</script>
-<script src="/script.js?v=${hash("script.js")}" defer></script>
+<script src="/script.js?v=${hash("public/script.js")}" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">${h("nav.skip")}</a>
@@ -229,7 +230,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
 <section id="gallery" class="band">
   <div class="row">
     <h2>${h("gallery.h2")}</h2>
-    <div class="arrows">
+    <div class="arrows" id="arrows" hidden>
       <button type="button" id="prev" aria-label="${h("gallery.prev")}">‹</button>
       <button type="button" id="next" aria-label="${h("gallery.next")}">›</button>
     </div>
