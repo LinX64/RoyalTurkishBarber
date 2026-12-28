@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Photos load again for visitors who opened the site while 1.0.0 was going live
+
 ## 1.0.0
 
 - One static page per language: Polish, English, Turkish, Ukrainian and Russian
