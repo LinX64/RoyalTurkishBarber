@@ -129,7 +129,7 @@ const page = lang => {
 
   const card = s => `
     <a class="card" href="${esc(SHOP.bookUrl)}" ${external}>
-      ${picture({ name: s.img, alt: "", sizes: "(min-width:640px) and (max-width:899px) 120px, 88px" })}
+      ${picture({ name: s.img, alt: "", sizes: "120px" })}
       <div class="card-body">
         <h3>${esc(loc(s))}</h3>
         ${polishName(s) && `<p class="pl">${polishName(s)}</p>`}
