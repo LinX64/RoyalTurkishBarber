@@ -167,12 +167,15 @@ address{font-style:normal}
   .hero-pic{order:0}
   .lists{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lists>div{margin-top:0}
-  .about{grid-template-columns:240px minmax(0,1fr);gap:40px}
+  .about{grid-template-columns:200px minmax(0,1fr);gap:40px}
   .about .arch{max-width:none}
+}
+@media (min-width:768px){
   .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .team li{border-top-color:var(--rule)}
 }
 @media (min-width:960px){
+  .about{grid-template-columns:240px minmax(0,1fr)}
   .nav nav{order:0;flex-basis:auto;gap:24px;margin-inline:auto}
   .nav .btn{margin-left:0}
   .hero-in{grid-template-columns:minmax(0,1fr) 340px;gap:56px;padding-block:clamp(28px,4vw,48px)}

@@ -17,7 +17,7 @@ One static page in Polish, English, Turkish, Ukrainian and Russian. Plain HTML a
 
 ## Build
 
-Needs Node 20 or newer.
+Needs Node 22.19 or newer.
 
 ```sh
 npm test
