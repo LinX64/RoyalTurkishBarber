@@ -81,8 +81,6 @@ main:focus-visible{outline:none}
 .arch{width:100%;margin:0;padding:3px;aspect-ratio:4/5;background:var(--gold);-webkit-mask:var(--arch) center/100% 100% no-repeat;mask:var(--arch) center/100% 100% no-repeat}
 .arch img{width:100%;height:100%;object-fit:cover;-webkit-mask:var(--arch) center/100% 100% no-repeat;mask:var(--arch) center/100% 100% no-repeat}
 .hero-pic{order:-1;justify-self:center;max-width:248px}
-.iznik{height:40px;background:url(/img/iznik.svg) center/80px 40px repeat-x}
-.iznik+.band{border-top:0}
 .hero-pic img{object-position:60% 60%}
 
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
@@ -156,7 +154,7 @@ address{font-style:normal}
 .attrib{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .attrib a{color:var(--mute);display:inline-flex;align-items:center;min-height:44px}
 
-.foot{display:flex;align-items:center;justify-content:center;gap:12px;padding:24px var(--gut);color:var(--mute);font-size:14px}
+.foot{display:flex;align-items:center;justify-content:center;gap:12px;padding:24px var(--gut);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .foot .crown{width:24px}
 .foot p{margin:0}
 

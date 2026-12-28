@@ -204,7 +204,6 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
     </figure>
   </div>
 </section>
-<div class="iznik"></div>
 
 <section id="services" class="band">
   <h2>${h("services.h2")}</h2>
@@ -283,7 +282,6 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
 
 </main>
 
-<div class="iznik"></div>
 <footer class="foot">
   ${CROWN}
   <p>${SHOP.name} · ${SHOP.street}, Kraków</p>
