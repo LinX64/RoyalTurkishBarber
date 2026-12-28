@@ -122,7 +122,7 @@ const page = lang => {
         <h3>${esc(loc(s))}</h3>
         ${polishName(s) && `<p class="pl">${polishName(s)}</p>`}
         <p>${details(s)}</p>
-        <p class="card-foot"><span class="price">${esc(money(s.price))}</span> <span class="go">${h("hero.book")} <span aria-hidden="true">→</span></span></p>
+        <p class="card-foot"><span class="price">${esc(money(s.price))}</span> <span class="go">${h("hero.book")}</span></p>
       </div>
     </a>`;
   const tag = text => `<span class="tag">${esc(text)}</span>`;
@@ -199,11 +199,12 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
         <li><strong>${h("hours.sun")}</strong> ${hours(SHOP.hours[6])}</li>
       </ul>
     </div>
-    <figure class="hero-pic">
-      ${picture({ name: "hero", alt: t("hero.alt"), sizes: "(min-width:960px) 340px, 100vw", widths: [480, 960], ratio: 1360 / 1028, attrs: 'fetchpriority="high"' })}
+    <figure class="arch hero-pic">
+      ${picture({ name: "hero", alt: t("hero.alt"), sizes: "(min-width:960px) 340px, 248px", widths: [480, 960], ratio: 1360 / 1028, attrs: 'fetchpriority="high"' })}
     </figure>
   </div>
 </section>
+<div class="iznik"></div>
 
 <section id="services" class="band">
   <h2>${h("services.h2")}</h2>
@@ -241,7 +242,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
 </section>
 
 <section id="team" class="band about">
-  ${picture({ name: "barber-portrait", alt: t("team.alt"), sizes: "240px" })}
+  <figure class="arch">${picture({ name: "barber-portrait", alt: t("team.alt"), sizes: "240px" })}</figure>
   <div>
     <h2>${h("team.h2")}</h2>
     <p>${h("team.p")}</p>
@@ -282,6 +283,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
 
 </main>
 
+<div class="iznik"></div>
 <footer class="foot">
   ${CROWN}
   <p>${SHOP.name} · ${SHOP.street}, Kraków</p>
