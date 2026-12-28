@@ -5,7 +5,7 @@
 /img/*
   Cache-Control: public, max-age=604800
 
-/script.js
+/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
 https://royal-turkish-barber.pages.dev/*
