@@ -199,7 +199,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
       </ul>
     </div>
     <figure class="hero-pic">
-      ${picture({ name: "hero", alt: t("hero.alt"), sizes: "(min-width:860px) 340px, 100vw", widths: [480, 960], ratio: 1360 / 1028, attrs: 'fetchpriority="high"' })}
+      ${picture({ name: "hero", alt: t("hero.alt"), sizes: "(min-width:960px) 340px, 100vw", widths: [480, 960], ratio: 1360 / 1028, attrs: 'fetchpriority="high"' })}
     </figure>
   </div>
 </section>
@@ -325,6 +325,29 @@ ${alternates.map(a => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" 
 </urlset>
 `;
 
+const english = LANGS.find(l => l.code === "en");
+const llms = `# ${SHOP.name}
+
+> ${I18N.en["meta.description"]}
+
+- Address: ${SHOP.address}
+- Hours: Monday to Saturday ${hours(SHOP.hours[0])}, Sunday ${hours(SHOP.hours[6])}
+- Booking: [Booksy](${SHOP.bookUrl})
+- Map: [Google Maps](${SHOP.mapUrl})
+
+## Prices
+
+${SHOP.services.map(s => `- ${s.en}: ${s.price} PLN, ${s.min} min`).join("\n")}
+
+## Junior barber prices
+
+${SHOP.junior.map(s => `- ${s.en}: ${s.price} PLN, ${s.min} min`).join("\n")}
+
+## Pages
+
+${[english, ...LANGS.filter(l => l !== english)].map(l => `- [${l.name}](${absolute(l.path)})`).join("\n")}
+`;
+
 rmSync(OUT, { recursive: true, force: true });
 cpSync("public", OUT, { recursive: true });
 cpSync("img", `${OUT}/img`, { recursive: true, filter: path => !path.includes("original") });
@@ -334,3 +357,4 @@ for (const lang of LANGS) {
 }
 writeFileSync(`${OUT}/404.html`, notFound);
 writeFileSync(`${OUT}/sitemap.xml`, sitemap);
+writeFileSync(`${OUT}/llms.txt`, llms);

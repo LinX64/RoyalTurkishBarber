@@ -6,6 +6,6 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node build.mjs && node --test",
-    "deploy": "npm test && npx wrangler pages deploy dist --project-name royal-turkish-barber"
+    "deploy": "npm test && npx wrangler pages deploy dist --project-name royal-turkish-barber --branch master"
   }
 }
